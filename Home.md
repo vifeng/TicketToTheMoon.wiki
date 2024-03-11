@@ -1,6 +1,6 @@
 # Welcome to the Event Hub wiki!
 
-## Developpement Notes
+## Development Notes
 
-- [DEVLOG-SERVER](DEVLOG-SERVER.md)
-- [DEVLOG-CLIENT](DEVLOG-CLIENT.md)
+- [Devlog Server](DEVLOG-SERVER.md)
+- [Devlog Client](DEVLOG-CLIENT.md)
