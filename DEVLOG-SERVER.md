@@ -4,6 +4,11 @@ TABLE OF CONTENTS
   - [Info on the project](#info-on-the-project)
     - [Project board](#project-board)
     - [Code and issues](#code-and-issues)
+  - [Testing](#testing)
+    - [Client-Side Testing](#client-side-testing)
+      - [Integration Tests:](#integration-tests)
+    - [Web Layer Testing](#web-layer-testing)
+      - [Controller Tests:](#controller-tests)
   - [Useful Documentation on tools and technologies I used](#useful-documentation-on-tools-and-technologies-i-used)
     - [Testing with Thunder VSCode Extension](#testing-with-thunder-vscode-extension)
     - [Todo Tree VSCode Extension](#todo-tree-vscode-extension)
@@ -48,6 +53,22 @@ https://github.com/users/vifeng/projects/2/views/1
 https://github.com/vifeng/TicketToTheMoon
 
 I haven't really used consistently the issues features of github. I should use it, but since I'm alone and junior it feels like everything is an issue !! ;)
+
+## Testing
+I have written various tests for the Employee and Hall entities. The other entites are not as various. Here are the types of tests and the tools I used:
+
+### Client-Side Testing
+#### Integration Tests:
+- TestRestTemplate and @SpringBootTest: These tools were used to perform full integration tests, ensuring that the entire application context is started and endpoints are tested with real HTTP requests.
+- restdocs: For generating API documentation, I used:
+  - @ExtendWith({RestDocumentationExtension.class, SpringExtension.class})
+  - @SpringBootTest
+  - MockMvc: To perform HTTP requests and verify the responses.
+### Web Layer Testing
+#### Controller Tests:
+- Slice Tests with @WebMvcTest: These tests focus on the web layer by starting only the necessary part of the Spring context, allowing for faster tests of controller logic without starting the entire application context.
+
+
 
 ## Useful Documentation on tools and technologies I used
 
@@ -174,7 +195,8 @@ extension for chrome that reloads the page when a change is made in the code. Yo
 https://chrome.google.com/webstore/detail/livereload/jnihajbhpnppcggbcgedagnkighmdlei
 
 ### Documentation rest
-
+Document RESTful services by combining hand-written documentation with auto-generated snippets produced with Spring MVC Test or WebTestClient.
+https://docs.spring.io/spring-restdocs/docs/current/reference/htmlsingle/#introduction 
 https://www.baeldung.com/spring-rest-docs#:~:text=Spring%20REST%20Docs%20produces%20documentation,http%20request%20snippets%20are%20generated
 
 ### Actuator
