@@ -6,7 +6,7 @@
 
 ## Demo
 
-- [Video Demonstrating the Backend Functionality](./DemoEventHub.mov)
+- [Video Demonstrating the Backend Functionality](https://youtu.be/vzKp5uuW_zM)
 - [Commands of the backend demonstration](./DemoCmdTTTM.md)
 
 ## Development Notes
