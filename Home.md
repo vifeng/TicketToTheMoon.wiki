@@ -1,5 +1,14 @@
 # Welcome to the Event Hub wiki!
 
+## Presentation
+
+[A slideshow presentation for the application](./PresentationEventHub.pdf)
+
+## Demo
+
+- [Video Demonstrating the Backend Functionality](./DemoEventHub.mov)
+- [Commands of the backend demonstration](./DemoCmdTTTM.md)
+
 ## Development Notes
 
 - [Devlog Server](DEVLOG-SERVER.md)
