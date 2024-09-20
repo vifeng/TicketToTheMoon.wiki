@@ -4,10 +4,17 @@
 
 [A slideshow presentation for the application](./PresentationEventHub.pdf)
 
-## Demo
+## Demonstration
 
-- [Video Demonstrating the Backend Functionality](https://youtu.be/vzKp5uuW_zM)
-- [Commands of the backend demonstration](./DemoCmdTTTM.md)
+Short version:
+
+- [Video Demonstrating the FrontEnd Functionality](https://youtu.be/hJsLGcKklNU)
+- [Commands for this FrontEnd Demonstration](./DemoCmdTTTM_FrontEnd.md)
+
+Long version:
+
+- [Video Demonstrating the backend Functionality](https://youtu.be/vzKp5uuW_zM)
+- [Commands for this backEnd demonstration](./DemoCmdTTTM_BackEnd.md)
 
 ## Development Notes
 

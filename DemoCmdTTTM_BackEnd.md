@@ -1,24 +1,27 @@
-Table of Contents
+Backend Demo - Table of Contents
 
 - [Overview](#overview)
-  - [Make a reservation](#make-a-reservation)
+  - [Use case](#use-case)
+  - [Video](#video)
+  - [Create a ticket reservation](#create-a-ticket-reservation)
     - [Display all events](#display-all-events)
     - [Select an event of id 1](#select-an-event-of-id-1)
     - [Display all session of this Events](#display-all-session-of-this-events)
     - [Select the session event](#select-the-session-event)
     - [Display the seats by configuration hall Id 1](#display-the-seats-by-configuration-hall-id-1)
-    - [Create a ticket reservation](#create-a-ticket-reservation)
+    - [Create a ticket reservation](#create-a-ticket-reservation-1)
+  - [Create a new booking](#create-a-new-booking)
     - [Display all the bookings](#display-all-the-bookings)
     - [Display the booking of id 1](#display-the-booking-of-id-1)
-    - [add a ticket reservation to a booking](#add-a-ticket-reservation-to-a-booking)
-    - [create a new booking](#create-a-new-booking)
+    - [Create a new booking](#create-a-new-booking-1)
     - [Display the booking](#display-the-booking)
-    - [Make a payment](#make-a-payment)
-    - [Delete an available reservation from a booking](#delete-an-available-reservation-from-a-booking)
-  - [FALSE request](#false-request)
+  - [Make a payment](#make-a-payment)
+  - [Delete an available reservation from a booking](#delete-an-available-reservation-from-a-booking)
+  - [WRONG request](#wrong-request)
     - [Try to delete a paid booking](#try-to-delete-a-paid-booking)
     - [Try to add a sold seat to a ticket reservation](#try-to-add-a-sold-seat-to-a-ticket-reservation)
     - [try to replay a payment already made](#try-to-replay-a-payment-already-made)
+    - [Try to add a ticket reservation to a sold booking](#try-to-add-a-ticket-reservation-to-a-sold-booking)
 
 ---
 
@@ -30,9 +33,15 @@ The main goal of EventHub is to facilitate the management and sale of tickets fo
 
 This document take you thru a series of requests to test the application behavior.
 
-## Make a reservation
+## Use case
 
-**Use case :** A customer wants to browse the events, select one and choose his seat. That would be the ticket reservation. Then he wants to make a booking and a payment of that booking. The booking is possible if its date is before the session event. The payment is possible if the booking is still valid, indeed a booking has a expiry time which is currently hard coded in PaymentService.java.
+A customer wants to browse the events, select one and choose his seat. That would be the ticket reservation. Then he wants to make a booking and a payment of that booking. The booking is possible if its date is before the session event. The payment is possible if the booking is still valid, indeed a booking has a expiry time which is currently hard coded in PaymentService.java.
+
+## Video
+
+A demonstration video of these commands can be found here : [https://youtu.be/vzKp5uuW_zM](https://youtu.be/vzKp5uuW_zM)
+
+## Create a ticket reservation
 
 ### Display all events
 
@@ -112,6 +121,8 @@ Notice the seatStatus changed to "available" because it's not booked yet
           }
 ```
 
+## Create a new booking
+
 ### Display all the bookings
 
 http://localhost:8080/api/bookings
@@ -136,20 +147,7 @@ Notice its total price of 20 corresponding to the base price of a ticket (10 eur
 "totalPriceHt": 20.0,
 ```
 
-### add a ticket reservation to a booking
-
-Make a booking with the ticketReservation of composite key: sessionEventId 1, seatId 4.
-
-```sh
-curl 'http://localhost:8080/api/bookings/1/reservationKey' -i -X POST \
-    -H 'Content-Type: application/json' \
-    -H 'Accept: application/json' \
-    -d '{"seatId":{"id":4,"isSeated":true,"seatNo":4,"rowNo":"B","categorySpatial":{"id":1,"name":"orchestre"},"categoryTariff":{"id":1,"name":"categorie 1","tarification":{"id":1,"basePrice":10.0,"taxeRate":0.2,"discountStudentRate":0.5,"discountSeniorRate":0.1,"discountChildRate":0.2,"discountUnemployedRate":0.3,"event":{"id":1,"name":"Orange Blossom","description":"concert rock super bien","dateStart":"05-01-2024","dateEnd":"25-02-2024","closedDay":"Lundi","imageUrl":"img/orangeBlossom.jpeg"}}},"seatStatus":{"id":2,"name":"available"},"configurationHall":{"id":1,"name":"debout","hall":{"id":1,"name":"Hall 1","capacityOfHall":300,"venue":{"id":1,"name":"Le Trianon","address":{"street":"sesame street","city":"Paris","zipcode":"75001","country":"France"},"employees":[{"id":1,"username":"username","password":"Secret1*","email":"email@admin.fr"}]}},"capacityOfConfiguration":120}},"sessionEventId":{"id":1,"dateAndTimeStartSessionEvent":"05-01-2026 20:00:00","durationInMinutes":90,"event":{"id":1,"name":"Orange Blossom","description":"concert rock super bien","dateStart":"05-01-2024","dateEnd":"25-02-2024","closedDay":"Lundi","imageUrl":"img/orangeBlossom.jpeg"},"configurationHall":{"id":1,"name":"debout","hall":{"id":1,"name":"Hall 1","capacityOfHall":300,"venue":{"id":1,"name":"Le Trianon","address":{"street":"sesame street","city":"Paris","zipcode":"75001","country":"France"},"employees":[{"id":1,"username":"username","password":"Secret1*","email":"email@admin.fr"}]}},"capacityOfConfiguration":120}}}'
-```
-
-it cannot been done because the seats of the booking are already sold. So we need to create a new booking instead.
-
-### create a new booking
+### Create a new booking
 
 ```sh
 curl 'http://localhost:8080/api/bookings/customer/2/reservationKey' -i -X POST \
@@ -179,7 +177,7 @@ and the seat status which has changed to booked
           }
 ```
 
-### Make a payment
+## Make a payment
 
 ```sh
 curl 'http://localhost:8080/api/payments/booking/3' -i -X POST \
@@ -212,7 +210,7 @@ and the payment status
   }
 ```
 
-### Delete an available reservation from a booking
+## Delete an available reservation from a booking
 
 http://localhost:8080/api/bookings/2
 
@@ -232,7 +230,7 @@ http://localhost:8080/api/bookings/2
 
 You can notice that the seat 3 is now available at http://localhost:8080/api/configurationhalls/1/seats
 
-## FALSE request
+## WRONG request
 
 ### Try to delete a paid booking
 
@@ -298,3 +296,16 @@ Date: Tue, 17 Sep 2024 14:48:09 GMT
 
 {"timestamp":"17-09-2024 16:48:09","statusCode":422,"path":"/api/payments/booking/3","message":"A create object error occurred : Payment already exists for booking with id {3}, cannot create payment"}%
 ```
+
+### Try to add a ticket reservation to a sold booking
+
+Make a booking with the ticketReservation of composite key: sessionEventId 1, seatId 4.
+
+```sh
+curl 'http://localhost:8080/api/bookings/1/reservationKey' -i -X POST \
+    -H 'Content-Type: application/json' \
+    -H 'Accept: application/json' \
+    -d '{"seatId":{"id":4,"isSeated":true,"seatNo":4,"rowNo":"B","categorySpatial":{"id":1,"name":"orchestre"},"categoryTariff":{"id":1,"name":"categorie 1","tarification":{"id":1,"basePrice":10.0,"taxeRate":0.2,"discountStudentRate":0.5,"discountSeniorRate":0.1,"discountChildRate":0.2,"discountUnemployedRate":0.3,"event":{"id":1,"name":"Orange Blossom","description":"concert rock super bien","dateStart":"05-01-2024","dateEnd":"25-02-2024","closedDay":"Lundi","imageUrl":"img/orangeBlossom.jpeg"}}},"seatStatus":{"id":2,"name":"available"},"configurationHall":{"id":1,"name":"debout","hall":{"id":1,"name":"Hall 1","capacityOfHall":300,"venue":{"id":1,"name":"Le Trianon","address":{"street":"sesame street","city":"Paris","zipcode":"75001","country":"France"},"employees":[{"id":1,"username":"username","password":"Secret1*","email":"email@admin.fr"}]}},"capacityOfConfiguration":120}},"sessionEventId":{"id":1,"dateAndTimeStartSessionEvent":"05-01-2026 20:00:00","durationInMinutes":90,"event":{"id":1,"name":"Orange Blossom","description":"concert rock super bien","dateStart":"05-01-2024","dateEnd":"25-02-2024","closedDay":"Lundi","imageUrl":"img/orangeBlossom.jpeg"},"configurationHall":{"id":1,"name":"debout","hall":{"id":1,"name":"Hall 1","capacityOfHall":300,"venue":{"id":1,"name":"Le Trianon","address":{"street":"sesame street","city":"Paris","zipcode":"75001","country":"France"},"employees":[{"id":1,"username":"username","password":"Secret1*","email":"email@admin.fr"}]}},"capacityOfConfiguration":120}}}'
+```
+
+it cannot been done because the seats of the booking are already sold. So we need to create a new booking instead.
